@@ -16,6 +16,7 @@ import { Route as DoomRouteImport } from './routes/doom'
 import { Route as EditorRouteImport } from './routes/editor'
 import { Route as GuestbookRouteImport } from './routes/guestbook'
 import { Route as MeRouteImport } from './routes/me'
+import { Route as MinimalRouteImport } from './routes/minimal'
 import { Route as NowRouteImport } from './routes/now'
 import { Route as OsRouteImport } from './routes/os'
 import { Route as PlaygroundRouteImport } from './routes/playground'
@@ -73,6 +74,11 @@ const GuestbookRoute = GuestbookRouteImport.update({
 const MeRoute = MeRouteImport.update({
   id: '/me',
   path: '/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MinimalRoute = MinimalRouteImport.update({
+  id: '/minimal',
+  path: '/minimal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NowRoute = NowRouteImport.update({
@@ -204,6 +210,7 @@ export interface FileRoutesByFullPath {
   '/editor': typeof EditorRoute
   '/guestbook': typeof GuestbookRoute
   '/me': typeof MeRoute
+  '/minimal': typeof MinimalRoute
   '/now': typeof NowRoute
   '/os': typeof OsRoute
   '/playground': typeof PlaygroundRouteWithChildren
@@ -236,6 +243,7 @@ export interface FileRoutesByTo {
   '/editor': typeof EditorRoute
   '/guestbook': typeof GuestbookRoute
   '/me': typeof MeRoute
+  '/minimal': typeof MinimalRoute
   '/now': typeof NowRoute
   '/os': typeof OsRoute
   '/playground': typeof PlaygroundRouteWithChildren
@@ -269,6 +277,7 @@ export interface FileRoutesById {
   '/editor': typeof EditorRoute
   '/guestbook': typeof GuestbookRoute
   '/me': typeof MeRoute
+  '/minimal': typeof MinimalRoute
   '/now': typeof NowRoute
   '/os': typeof OsRoute
   '/playground': typeof PlaygroundRouteWithChildren
@@ -303,6 +312,7 @@ export interface FileRouteTypes {
     | '/editor'
     | '/guestbook'
     | '/me'
+    | '/minimal'
     | '/now'
     | '/os'
     | '/playground'
@@ -335,6 +345,7 @@ export interface FileRouteTypes {
     | '/editor'
     | '/guestbook'
     | '/me'
+    | '/minimal'
     | '/now'
     | '/os'
     | '/playground'
@@ -367,6 +378,7 @@ export interface FileRouteTypes {
     | '/editor'
     | '/guestbook'
     | '/me'
+    | '/minimal'
     | '/now'
     | '/os'
     | '/playground'
@@ -400,6 +412,7 @@ export interface RootRouteChildren {
   EditorRoute: typeof EditorRoute
   GuestbookRoute: typeof GuestbookRoute
   MeRoute: typeof MeRoute
+  MinimalRoute: typeof MinimalRoute
   NowRoute: typeof NowRoute
   OsRoute: typeof OsRoute
   PlaygroundRoute: typeof PlaygroundRouteWithChildren
@@ -469,6 +482,13 @@ declare module '@tanstack/react-router' {
       path: '/me'
       fullPath: '/me'
       preLoaderRoute: typeof MeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/minimal': {
+      id: '/minimal'
+      path: '/minimal'
+      fullPath: '/minimal'
+      preLoaderRoute: typeof MinimalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/now': {
@@ -704,6 +724,7 @@ const rootRouteChildren: RootRouteChildren = {
   EditorRoute: EditorRoute,
   GuestbookRoute: GuestbookRoute,
   MeRoute: MeRoute,
+  MinimalRoute: MinimalRoute,
   NowRoute: NowRoute,
   OsRoute: OsRoute,
   PlaygroundRoute: PlaygroundRouteWithChildren,
