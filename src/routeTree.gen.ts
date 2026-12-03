@@ -22,6 +22,7 @@ import { Route as OsRouteImport } from './routes/os'
 import { Route as PlaygroundRouteImport } from './routes/playground'
 import { Route as RacerRouteImport } from './routes/racer'
 import { Route as ResumeRouteImport } from './routes/resume'
+import { Route as RoomsRouteImport } from './routes/rooms'
 import { Route as TerminalRouteImport } from './routes/terminal'
 import { Route as DotwellKnownOauthAuthorizationServerRouteImport } from './routes/[.]well-known.oauth-authorization-server'
 import { Route as DotwellKnownOpenidConfigurationRouteImport } from './routes/[.]well-known.openid-configuration'
@@ -104,6 +105,11 @@ const RacerRoute = RacerRouteImport.update({
 const ResumeRoute = ResumeRouteImport.update({
   id: '/resume',
   path: '/resume',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoomsRoute = RoomsRouteImport.update({
+  id: '/rooms',
+  path: '/rooms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TerminalRoute = TerminalRouteImport.update({
@@ -216,6 +222,7 @@ export interface FileRoutesByFullPath {
   '/playground': typeof PlaygroundRouteWithChildren
   '/racer': typeof RacerRouteWithChildren
   '/resume': typeof ResumeRoute
+  '/rooms': typeof RoomsRoute
   '/terminal': typeof TerminalRoute
   '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRouteWithChildren
   '/.well-known/openid-configuration': typeof DotwellKnownOpenidConfigurationRoute
@@ -249,6 +256,7 @@ export interface FileRoutesByTo {
   '/playground': typeof PlaygroundRouteWithChildren
   '/racer': typeof RacerRouteWithChildren
   '/resume': typeof ResumeRoute
+  '/rooms': typeof RoomsRoute
   '/terminal': typeof TerminalRoute
   '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRouteWithChildren
   '/.well-known/openid-configuration': typeof DotwellKnownOpenidConfigurationRoute
@@ -283,6 +291,7 @@ export interface FileRoutesById {
   '/playground': typeof PlaygroundRouteWithChildren
   '/racer': typeof RacerRouteWithChildren
   '/resume': typeof ResumeRoute
+  '/rooms': typeof RoomsRoute
   '/terminal': typeof TerminalRoute
   '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRouteWithChildren
   '/.well-known/openid-configuration': typeof DotwellKnownOpenidConfigurationRoute
@@ -318,6 +327,7 @@ export interface FileRouteTypes {
     | '/playground'
     | '/racer'
     | '/resume'
+    | '/rooms'
     | '/terminal'
     | '/.well-known/oauth-authorization-server'
     | '/.well-known/openid-configuration'
@@ -351,6 +361,7 @@ export interface FileRouteTypes {
     | '/playground'
     | '/racer'
     | '/resume'
+    | '/rooms'
     | '/terminal'
     | '/.well-known/oauth-authorization-server'
     | '/.well-known/openid-configuration'
@@ -384,6 +395,7 @@ export interface FileRouteTypes {
     | '/playground'
     | '/racer'
     | '/resume'
+    | '/rooms'
     | '/terminal'
     | '/.well-known/oauth-authorization-server'
     | '/.well-known/openid-configuration'
@@ -418,6 +430,7 @@ export interface RootRouteChildren {
   PlaygroundRoute: typeof PlaygroundRouteWithChildren
   RacerRoute: typeof RacerRouteWithChildren
   ResumeRoute: typeof ResumeRoute
+  RoomsRoute: typeof RoomsRoute
   TerminalRoute: typeof TerminalRoute
   DotwellKnownOauthAuthorizationServerRoute: typeof DotwellKnownOauthAuthorizationServerRouteWithChildren
   DotwellKnownOpenidConfigurationRoute: typeof DotwellKnownOpenidConfigurationRoute
@@ -524,6 +537,13 @@ declare module '@tanstack/react-router' {
       path: '/resume'
       fullPath: '/resume'
       preLoaderRoute: typeof ResumeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rooms': {
+      id: '/rooms'
+      path: '/rooms'
+      fullPath: '/rooms'
+      preLoaderRoute: typeof RoomsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terminal': {
@@ -730,6 +750,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlaygroundRoute: PlaygroundRouteWithChildren,
   RacerRoute: RacerRouteWithChildren,
   ResumeRoute: ResumeRoute,
+  RoomsRoute: RoomsRoute,
   TerminalRoute: TerminalRoute,
   DotwellKnownOauthAuthorizationServerRoute:
     DotwellKnownOauthAuthorizationServerRouteWithChildren,

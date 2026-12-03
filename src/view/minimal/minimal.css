@@ -759,6 +759,11 @@ html.m-root::view-transition-new(root) {
 	padding-block: 32px 40px;
 	border-top: 1px solid var(--line);
 }
+.m-foot-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+}
 .m-foot em {
 	font-style: normal;
 	color: var(--ink);

@@ -216,6 +216,10 @@ export default function MinimalHome() {
 						{eggs.count}/{EGG_TOTAL} secrets found
 					</button>
 				</span>
+				<span className="m-foot-links">
+				<Link className="m-link" href="/rooms">
+					the rooms version
+				</Link>
 				<button
 					type="button"
 					className="m-link"
@@ -228,6 +232,7 @@ export default function MinimalHome() {
 				>
 					back to top <span className="m-up">↑</span>
 				</button>
+				</span>
 			</footer>
 			<LightsOut on={lightsOut} />
 			<ToastSlot toast={eggs.toast} />
