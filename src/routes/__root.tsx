@@ -20,39 +20,48 @@ try {
 } catch (_) {}
 `;
 
+// The old site's display faces. The homepage self-hosts its own two, so it
+// skips this render-blocking stylesheet; every other page still gets it.
+const LEGACY_FONTS =
+	"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=Patrick+Hand&family=Pirata+One&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap";
+
 export const Route = createRootRoute({
-	head: () => ({
-		meta: [
-			{ charSet: "utf-8" },
-			{
-				name: "viewport",
-				content: "width=device-width, initial-scale=1, viewport-fit=cover",
-			},
-			{
-				title: "Sehal Sein — engineer in Montreal",
-			},
-			{
-				name: "description",
-				content:
-					"Engineer in Montreal building Strata, Finn, and DGymBook, plus a drawer full of browser experiments.",
-			},
-			{ name: "theme-color", content: "#0b0d0c" },
-		],
-		links: [
-			{ rel: "stylesheet", href: appCss },
-			{ rel: "icon", href: faviconUrl },
-			{ rel: "preconnect", href: "https://fonts.googleapis.com" },
-			{
-				rel: "preconnect",
-				href: "https://fonts.gstatic.com",
-				crossOrigin: "anonymous",
-			},
-			{
-				rel: "stylesheet",
-				href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=Patrick+Hand&family=Pirata+One&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap",
-			},
-		],
-	}),
+	head: ({ matches }) => {
+		const onHome = (matches.at(-1)?.routeId as string | undefined) === "/";
+		return {
+			meta: [
+				{ charSet: "utf-8" },
+				{
+					name: "viewport",
+					content: "width=device-width, initial-scale=1, viewport-fit=cover",
+				},
+				{
+					title: "Sehal Sein — engineer in Montreal",
+				},
+				{
+					name: "description",
+					content:
+						"Engineer in Montreal building Strata, Finn, and DGymBook, plus a drawer full of browser experiments.",
+				},
+				{ name: "theme-color", content: "#0b0d0c" },
+			],
+			links: [
+				{ rel: "stylesheet", href: appCss },
+				{ rel: "icon", href: faviconUrl },
+				...(onHome
+					? []
+					: [
+							{ rel: "preconnect", href: "https://fonts.googleapis.com" },
+							{
+								rel: "preconnect",
+								href: "https://fonts.gstatic.com",
+								crossOrigin: "anonymous" as const,
+							},
+							{ rel: "stylesheet", href: LEGACY_FONTS },
+						]),
+			],
+		};
+	},
 	component: RootComponent,
 	notFoundComponent: NotFound,
 });

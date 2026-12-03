@@ -16,11 +16,13 @@ import { Route as DoomRouteImport } from './routes/doom'
 import { Route as EditorRouteImport } from './routes/editor'
 import { Route as GuestbookRouteImport } from './routes/guestbook'
 import { Route as MeRouteImport } from './routes/me'
+import { Route as MinimalRouteImport } from './routes/minimal'
 import { Route as NowRouteImport } from './routes/now'
 import { Route as OsRouteImport } from './routes/os'
 import { Route as PlaygroundRouteImport } from './routes/playground'
 import { Route as RacerRouteImport } from './routes/racer'
 import { Route as ResumeRouteImport } from './routes/resume'
+import { Route as RoomsRouteImport } from './routes/rooms'
 import { Route as TerminalRouteImport } from './routes/terminal'
 import { Route as DotwellKnownOauthAuthorizationServerRouteImport } from './routes/[.]well-known.oauth-authorization-server'
 import { Route as DotwellKnownOpenidConfigurationRouteImport } from './routes/[.]well-known.openid-configuration'
@@ -75,6 +77,11 @@ const MeRoute = MeRouteImport.update({
   path: '/me',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MinimalRoute = MinimalRouteImport.update({
+  id: '/minimal',
+  path: '/minimal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NowRoute = NowRouteImport.update({
   id: '/now',
   path: '/now',
@@ -98,6 +105,11 @@ const RacerRoute = RacerRouteImport.update({
 const ResumeRoute = ResumeRouteImport.update({
   id: '/resume',
   path: '/resume',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoomsRoute = RoomsRouteImport.update({
+  id: '/rooms',
+  path: '/rooms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TerminalRoute = TerminalRouteImport.update({
@@ -204,11 +216,13 @@ export interface FileRoutesByFullPath {
   '/editor': typeof EditorRoute
   '/guestbook': typeof GuestbookRoute
   '/me': typeof MeRoute
+  '/minimal': typeof MinimalRoute
   '/now': typeof NowRoute
   '/os': typeof OsRoute
   '/playground': typeof PlaygroundRouteWithChildren
   '/racer': typeof RacerRouteWithChildren
   '/resume': typeof ResumeRoute
+  '/rooms': typeof RoomsRoute
   '/terminal': typeof TerminalRoute
   '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRouteWithChildren
   '/.well-known/openid-configuration': typeof DotwellKnownOpenidConfigurationRoute
@@ -236,11 +250,13 @@ export interface FileRoutesByTo {
   '/editor': typeof EditorRoute
   '/guestbook': typeof GuestbookRoute
   '/me': typeof MeRoute
+  '/minimal': typeof MinimalRoute
   '/now': typeof NowRoute
   '/os': typeof OsRoute
   '/playground': typeof PlaygroundRouteWithChildren
   '/racer': typeof RacerRouteWithChildren
   '/resume': typeof ResumeRoute
+  '/rooms': typeof RoomsRoute
   '/terminal': typeof TerminalRoute
   '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRouteWithChildren
   '/.well-known/openid-configuration': typeof DotwellKnownOpenidConfigurationRoute
@@ -269,11 +285,13 @@ export interface FileRoutesById {
   '/editor': typeof EditorRoute
   '/guestbook': typeof GuestbookRoute
   '/me': typeof MeRoute
+  '/minimal': typeof MinimalRoute
   '/now': typeof NowRoute
   '/os': typeof OsRoute
   '/playground': typeof PlaygroundRouteWithChildren
   '/racer': typeof RacerRouteWithChildren
   '/resume': typeof ResumeRoute
+  '/rooms': typeof RoomsRoute
   '/terminal': typeof TerminalRoute
   '/.well-known/oauth-authorization-server': typeof DotwellKnownOauthAuthorizationServerRouteWithChildren
   '/.well-known/openid-configuration': typeof DotwellKnownOpenidConfigurationRoute
@@ -303,11 +321,13 @@ export interface FileRouteTypes {
     | '/editor'
     | '/guestbook'
     | '/me'
+    | '/minimal'
     | '/now'
     | '/os'
     | '/playground'
     | '/racer'
     | '/resume'
+    | '/rooms'
     | '/terminal'
     | '/.well-known/oauth-authorization-server'
     | '/.well-known/openid-configuration'
@@ -335,11 +355,13 @@ export interface FileRouteTypes {
     | '/editor'
     | '/guestbook'
     | '/me'
+    | '/minimal'
     | '/now'
     | '/os'
     | '/playground'
     | '/racer'
     | '/resume'
+    | '/rooms'
     | '/terminal'
     | '/.well-known/oauth-authorization-server'
     | '/.well-known/openid-configuration'
@@ -367,11 +389,13 @@ export interface FileRouteTypes {
     | '/editor'
     | '/guestbook'
     | '/me'
+    | '/minimal'
     | '/now'
     | '/os'
     | '/playground'
     | '/racer'
     | '/resume'
+    | '/rooms'
     | '/terminal'
     | '/.well-known/oauth-authorization-server'
     | '/.well-known/openid-configuration'
@@ -400,11 +424,13 @@ export interface RootRouteChildren {
   EditorRoute: typeof EditorRoute
   GuestbookRoute: typeof GuestbookRoute
   MeRoute: typeof MeRoute
+  MinimalRoute: typeof MinimalRoute
   NowRoute: typeof NowRoute
   OsRoute: typeof OsRoute
   PlaygroundRoute: typeof PlaygroundRouteWithChildren
   RacerRoute: typeof RacerRouteWithChildren
   ResumeRoute: typeof ResumeRoute
+  RoomsRoute: typeof RoomsRoute
   TerminalRoute: typeof TerminalRoute
   DotwellKnownOauthAuthorizationServerRoute: typeof DotwellKnownOauthAuthorizationServerRouteWithChildren
   DotwellKnownOpenidConfigurationRoute: typeof DotwellKnownOpenidConfigurationRoute
@@ -471,6 +497,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/minimal': {
+      id: '/minimal'
+      path: '/minimal'
+      fullPath: '/minimal'
+      preLoaderRoute: typeof MinimalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/now': {
       id: '/now'
       path: '/now'
@@ -504,6 +537,13 @@ declare module '@tanstack/react-router' {
       path: '/resume'
       fullPath: '/resume'
       preLoaderRoute: typeof ResumeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rooms': {
+      id: '/rooms'
+      path: '/rooms'
+      fullPath: '/rooms'
+      preLoaderRoute: typeof RoomsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terminal': {
@@ -704,11 +744,13 @@ const rootRouteChildren: RootRouteChildren = {
   EditorRoute: EditorRoute,
   GuestbookRoute: GuestbookRoute,
   MeRoute: MeRoute,
+  MinimalRoute: MinimalRoute,
   NowRoute: NowRoute,
   OsRoute: OsRoute,
   PlaygroundRoute: PlaygroundRouteWithChildren,
   RacerRoute: RacerRouteWithChildren,
   ResumeRoute: ResumeRoute,
+  RoomsRoute: RoomsRoute,
   TerminalRoute: TerminalRoute,
   DotwellKnownOauthAuthorizationServerRoute:
     DotwellKnownOauthAuthorizationServerRouteWithChildren,
