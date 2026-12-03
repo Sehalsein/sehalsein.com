@@ -21,10 +21,9 @@ import {
 	useSecretKeys,
 } from "./eggs";
 import { PROJECTS, WORK } from "./data";
+import { clearChrome, paintChrome, type Theme, THEME_KEY } from "./theme";
 import "./minimal.css";
 
-type Theme = "light" | "dark";
-const THEME_KEY = "minimal-theme";
 const REDUCED = "(prefers-reduced-motion: reduce)";
 
 const ROTATING = [
@@ -97,20 +96,28 @@ export default function MinimalHome() {
 	}, []);
 
 	// Page owns <html> while mounted so overscroll + view transitions match.
+	// On a full load the route's head script has already set the theme before
+	// paint; this picks it up, and covers client-side arrivals from /rooms.
 	useEffect(() => {
 		const html = document.documentElement;
 		let initial: Theme = "light";
-		try {
-			const saved = localStorage.getItem(THEME_KEY);
-			if (saved === "light" || saved === "dark") initial = saved;
-			else if (matchMedia("(prefers-color-scheme: dark)").matches) initial = "dark";
-		} catch {}
+		const painted = html.dataset.mTheme;
+		if (painted === "light" || painted === "dark") initial = painted;
+		else {
+			try {
+				const saved = localStorage.getItem(THEME_KEY);
+				if (saved === "light" || saved === "dark") initial = saved;
+				else if (matchMedia("(prefers-color-scheme: dark)").matches) initial = "dark";
+			} catch {}
+		}
 		html.classList.add("m-root");
 		html.dataset.mTheme = initial;
+		paintChrome(initial);
 		setTheme(initial);
 		return () => {
 			html.classList.remove("m-root");
 			delete html.dataset.mTheme;
+			clearChrome();
 		};
 	}, []);
 
@@ -134,6 +141,7 @@ export default function MinimalHome() {
 			const apply = () => {
 				flushSync(() => setTheme(next));
 				html.dataset.mTheme = next;
+				paintChrome(next);
 				try {
 					localStorage.setItem(THEME_KEY, next);
 				} catch {}
