@@ -1,6 +1,5 @@
 import {
 	type CSSProperties,
-	type MouseEvent as ReactMouseEvent,
 	type RefObject,
 	useCallback,
 	useEffect,
@@ -47,6 +46,8 @@ export default function MinimalHome() {
 	const navigate = useNavigate();
 	const doomArmed = useRef(0);
 	const flicks = useRef<number[]>([]);
+	const toggleRef = useRef<HTMLButtonElement>(null);
+	const running = useRef<ViewTransition | null>(null);
 
 	useSecretKeys({
 		onKonami: () => {
@@ -122,7 +123,7 @@ export default function MinimalHome() {
 	}, []);
 
 	const toggleTheme = useCallback(
-		(event: ReactMouseEvent<HTMLButtonElement>) => {
+		(button: HTMLElement) => {
 			if (lightsOut) {
 				setLightsOut(false);
 				eggs.say("lights back on");
@@ -147,13 +148,21 @@ export default function MinimalHome() {
 				} catch {}
 			};
 
+			// A flick that lands mid-animation snaps straight to the next theme;
+			// flicking fast should feel like a light switch, not a slideshow.
+			if (running.current) {
+				running.current.skipTransition();
+				running.current = null;
+				apply();
+				return;
+			}
 			if (!document.startViewTransition || matchMedia(REDUCED).matches) {
 				apply();
 				return;
 			}
 
 			// Ink spills out of the toggle and floods the page.
-			const r = event.currentTarget.getBoundingClientRect();
+			const r = button.getBoundingClientRect();
 			const x = r.left + r.width / 2;
 			const y = r.top + r.height / 2;
 			const radius = Math.hypot(
@@ -161,8 +170,13 @@ export default function MinimalHome() {
 				Math.max(y, innerHeight - y),
 			);
 			const transition = document.startViewTransition(apply);
+			running.current = transition;
 			// rapid flicks skip earlier transitions; that's expected, not an error
-			transition.finished.catch(() => {});
+			transition.finished
+				.catch(() => {})
+				.finally(() => {
+					if (running.current === transition) running.current = null;
+				});
 			transition.ready.then(() => {
 				html.animate(
 					{
@@ -182,6 +196,29 @@ export default function MinimalHome() {
 		[theme, lightsOut, eggs],
 	);
 
+	// While a view transition runs, the browser sends every click to <html>,
+	// so the toggle never sees them. Catch those and pass on the ones that
+	// land on the toggle, or quick flicks (and the lights-out secret) get lost.
+	const toggleLatest = useRef(toggleTheme);
+	toggleLatest.current = toggleTheme;
+	useEffect(() => {
+		const onClick = (e: MouseEvent) => {
+			const button = toggleRef.current;
+			if (!running.current || !button || e.target !== document.documentElement) return;
+			const r = button.getBoundingClientRect();
+			const pad = 6;
+			if (
+				e.clientX >= r.left - pad &&
+				e.clientX <= r.right + pad &&
+				e.clientY >= r.top - pad &&
+				e.clientY <= r.bottom + pad
+			)
+				toggleLatest.current(button);
+		};
+		document.addEventListener("click", onClick);
+		return () => document.removeEventListener("click", onClick);
+	}, []);
+
 	useReveal(rootRef);
 
 	return (
@@ -196,7 +233,8 @@ export default function MinimalHome() {
 					<button
 						type="button"
 						className="m-theme"
-						onClick={toggleTheme}
+						ref={toggleRef}
+						onClick={(e) => toggleTheme(e.currentTarget)}
 						aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
 					>
 						<span className="m-theme-orb" aria-hidden="true" />
